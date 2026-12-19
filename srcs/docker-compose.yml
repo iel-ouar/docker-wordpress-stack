@@ -66,13 +66,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/$USER/data/mariadb
+      device: ${HOME:?HOME must be set}/data/mariadb
   wordpress_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/$USER/data/wordpress
+      device: ${HOME:?HOME must be set}/data/wordpress
 
 networks:
   inception_net:
