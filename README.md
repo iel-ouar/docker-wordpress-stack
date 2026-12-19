@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 curriculum by iel-ouar.*
 
-# Inception
+# Docker WordPress Stack (Inception)
 
 ## Description
 
@@ -68,7 +68,7 @@ A Docker network, like my `inception_net`, creates an isolated network for the c
 
 ### Docker Volumes vs Bind Mounts
 
-Bind mounts directly use folders from the host machine, so they depend on the host's directory structure. Docker volumes are managed by Docker and are designed for persistent container data. In this project, I use named volumes that store the website and database data under `/home/iel-ouar/data/`, allowing the data to remain available even if the containers are removed.
+Bind mounts directly use folders from the host machine, so they depend on the host's directory structure. Docker volumes are managed by Docker and are designed for persistent container data. In this project, I use named volumes that store the website and database data under `$HOME/data/`, allowing the data to remain available even if the containers are removed.
 
 ## Protocols
 
