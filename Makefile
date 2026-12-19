@@ -2,13 +2,16 @@ COMPOSE_FILE = srcs/docker-compose.yml
 
 COMPOSE = docker compose -f ${COMPOSE_FILE}
 
-DATA_DIR = /home/iel-ouar/data
+ifndef HOME
+$(error HOME must be set)
+endif
+DATA_DIR := $(HOME)/data
 
 all : up
 
 up :
-	@mkdir -p $(DATA_DIR)/mariadb
-	@mkdir -p $(DATA_DIR)/wordpress
+	@mkdir -p "$(DATA_DIR)/mariadb"
+	@mkdir -p "$(DATA_DIR)/wordpress"
 	$(COMPOSE) up --build -d
 
 down :
@@ -31,12 +34,11 @@ status :
 clean :
 	$(COMPOSE) down --rmi all
 
-#fclean : cleans EVERYTHING to give 100% fresh strat (stopped containers , unused networks build cache , unused images)
-fclean : clean
-	@sudo rm -rf $(DATA_DIR)/mariadb
-	@sudo rm -rf $(DATA_DIR)/wordpress
-	docker system prune -af
+# Preserve database and site files when rebuilding the stack.
+fclean :
+	$(COMPOSE) down --rmi all --volumes
 
-re : fclean all
+re : fclean
+	$(MAKE) up
 
-.PHONY: all up down strat stop clean fclean re restart
+.PHONY: all up down start stop clean fclean re restart
