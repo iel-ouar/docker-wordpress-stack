@@ -98,7 +98,7 @@ make up
 
 This command:
 
-1. Creates the required host directories inside `/home/<your_login>/data/`.
+1. Creates the required host directories inside `$HOME/data/`.
 2. Builds every image from its custom Dockerfile based on **Debian 12**.
 3. Starts the Docker containers defined in `docker-compose.yml`.
 4. Creates the internal Docker network so the containers can communicate with each other.
@@ -160,7 +160,7 @@ docker network inspect inception_net
 Persistent data is stored on the host machine under:
 
 ```text
-/home/<your_login>/data/
+$HOME/data/
 ├── mariadb/
 └── wordpress/
 ```
@@ -173,12 +173,7 @@ Because the data is stored outside the containers:
 * Rebuilding the images does **not** delete existing data.
 * The project can be restarted without reinstalling WordPress.
 
-To completely reset the project, manually remove the stored data:
-
-```bash
-sudo rm -rf /home/<your_login>/data/mariadb/*
-sudo rm -rf /home/<your_login>/data/wordpress/*
-```
+`make fclean` removes the stack containers, images and named volume definitions. The bind-mounted files in `$HOME/data` remain on disk. `make re` recreates the stack using those files. Back up both directories before making any manual changes.
 
 ---
 
@@ -188,6 +183,6 @@ After running `make`, you can verify that everything is working correctly:
 
 * `docker ps` shows the **nginx**, **wordpress**, and **mariadb** containers running.
 * Opening `https://<your_login>.42.fr` displays the WordPress website.
-* `docker network inspect inception_net` shows all three containers connected to the same internal network.
+* `docker compose -f srcs/docker-compose.yml ps` shows the three services and their published ports.
 * WordPress successfully connects to the MariaDB database.
 * Website and database data remain available after running `make down` followed by `make`.
